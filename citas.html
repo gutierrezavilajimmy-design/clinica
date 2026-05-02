@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Citas Guardadas</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+  <h2>📋 Citas Registradas</h2>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="agendar.html">Agendar</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="card" id="lista"></div>
+
+</div>
+
+<script>
+
+function cargarCitas() {
+
+  let citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+  let html = "";
+
+  if (citas.length === 0) {
+    html = "<p>No hay citas registradas</p>";
+  }
+
+  citas.forEach(c => {
+    html += `
+      <div style="border-bottom:1px solid #ddd; padding:10px;">
+        👤 ${c.nombre} <br>
+        🏥 ${c.especialidad} <br>
+        📅 ${c.fecha} ⏰ ${c.hora}
+      </div>
+    `;
+  });
+
+  document.getElementById("lista").innerHTML = html;
+}
+
+cargarCitas();
+
+</script>
+
+</body>
+</html>
+

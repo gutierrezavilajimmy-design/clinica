@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Estado de Cuenta</title>
+  <link rel="stylesheet" href="estilos.css">
+
+  <style>
+    .item {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .badge {
+      background: #e6ffed;
+      color: #1e7e34;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .total {
+      margin-top: 20px;
+      background: #1e3a8a;
+      color: white;
+      padding: 12px;
+      text-align: center;
+      border-radius: 10px;
+      font-size: 20px;
+    }
+  </style>
+
+</head>
+<body>
+
+<header>
+  <h2>📊 Estado de Cuentas</h2>
+  <nav>
+    <a href="index.html">Inicio</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <div id="lista"></div>
+  </div>
+
+  <div class="total" id="total"></div>
+
+</div>
+
+<script>
+
+const pacientes = [
+  {id:"juan", nombre:"Juan Pérez", monto:50},
+  {id:"maria", nombre:"María López", monto:80},
+  {id:"carlos", nombre:"Carlos Díaz", monto:60},
+  {id:"ana", nombre:"Ana Torres", monto:40},
+  {id:"luis", nombre:"Luis Ramos", monto:70}
+];
+
+function cargar() {
+  let html = "";
+  let total = 0;
+
+  pacientes.forEach(p => {
+
+    let estado = localStorage.getItem(p.id);
+
+    if (estado === "Cancelado") {
+      html += `
+        <div class="item">
+          👤 ${p.nombre} - <span class="badge">✔ Pagado S/ ${p.monto}</span>
+        </div>
+      `;
+      total += p.monto;
+    }
+
+  });
+
+  document.getElementById("lista").innerHTML =
+    html || "No hay pagos registrados";
+
+  document.getElementById("total").innerHTML =
+    "💰 Total recaudado: S/ " + total;
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>

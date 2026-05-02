@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pagos</title>
+  <link rel="stylesheet" href="estilos.css">
+
+  <style>
+    .card-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .pendiente {
+      background: #ffe5e5;
+      color: #c0392b;
+    }
+
+    .pagado {
+      background: #e6ffed;
+      color: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>💳 Pagos de Pacientes</h2>
+  <nav>
+    <a href="index.html">Inicio</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="card" id="lista"></div>
+
+</div>
+
+<script>
+
+const pacientes = [
+  {id:"juan", nombre:"Juan Pérez", monto:50},
+  {id:"maria", nombre:"María López", monto:80},
+  {id:"carlos", nombre:"Carlos Díaz", monto:60},
+  {id:"ana", nombre:"Ana Torres", monto:40},
+  {id:"luis", nombre:"Luis Ramos", monto:70},
+  {id:"sofia", nombre:"Sofía Vega", monto:90},
+  {id:"pedro", nombre:"Pedro Castillo", monto:55},
+  {id:"lucia", nombre:"Lucía Flores", monto:65},
+  {id:"diego", nombre:"Diego Torres", monto:75},
+  {id:"elena", nombre:"Elena Ruiz", monto:85}
+];
+
+function cargar() {
+  let html = "";
+
+  pacientes.forEach(p => {
+
+    let estado = localStorage.getItem(p.id) || "Pendiente";
+    let clase = estado === "Cancelado" ? "pagado" : "pendiente";
+
+    html += `
+      <div class="card-line">
+        <div>
+          <b>${p.nombre}</b> - S/ ${p.monto}
+          <span class="badge ${clase}">${estado}</span>
+        </div>
+
+        <button class="btn" onclick="pagar('${p.id}')">
+          Pagar
+        </button>
+      </div>
+    `;
+  });
+
+  document.getElementById("lista").innerHTML = html;
+}
+
+function pagar(id) {
+  localStorage.setItem(id, "Cancelado");
+  cargar(); // recarga visual inmediato
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>

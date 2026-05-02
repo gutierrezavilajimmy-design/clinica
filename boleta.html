@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Boleta de Pago</title>
+  <link rel="stylesheet" href="estilos.css">
+
+  <style>
+    .card-item {
+      margin: 10px 0;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .btn-small {
+      padding: 5px 10px;
+      margin-top: 5px;
+    }
+  </style>
+
+</head>
+<body>
+
+<header>
+  <h2>🧾 Boletas de Pacientes</h2>
+  <nav>
+    <a href="index.html">Inicio</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <div id="lista"></div>
+
+  </div>
+
+</div>
+
+<script>
+
+const pacientes = [
+  {id:"juan", nombre:"Juan Pérez", monto:50},
+  {id:"maria", nombre:"María López", monto:80},
+  {id:"carlos", nombre:"Carlos Díaz", monto:60},
+  {id:"ana", nombre:"Ana Torres", monto:40},
+  {id:"luis", nombre:"Luis Ramos", monto:70},
+  {id:"sofia", nombre:"Sofía Vega", monto:90},
+  {id:"pedro", nombre:"Pedro Castillo", monto:55},
+  {id:"lucia", nombre:"Lucía Flores", monto:65},
+  {id:"diego", nombre:"Diego Torres", monto:75},
+  {id:"elena", nombre:"Elena Ruiz", monto:85}
+];
+
+function cargar() {
+
+  let html = "";
+
+  pacientes.forEach(p => {
+
+    let estado = localStorage.getItem(p.id);
+
+    if (estado === "Cancelado") {
+
+      html += `
+        <div class="card-item">
+          👤 ${p.nombre} - S/ ${p.monto} <br>
+
+          <a href="boleta_detalle.html?id=${p.id}">
+            <button class="btn btn-small">Ver Boleta</button>
+          </a>
+        </div>
+      `;
+
+    }
+
+  });
+
+  document.getElementById("lista").innerHTML =
+    html || "No hay pagos registrados";
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>

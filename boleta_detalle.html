@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Boleta</title>
+  <link rel="stylesheet" href="estilos.css">
+
+  <style>
+    .boleta {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .titulo {
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .item {
+      margin: 10px 0;
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="boleta">
+
+  <div class="titulo">🧾 BOLETA DE PAGO</div>
+
+  <div id="contenido"></div>
+
+  <button onclick="window.print()">🖨️ Imprimir</button>
+
+</div>
+
+<script>
+
+const pacientes = {
+  juan: {nombre:"Juan Pérez", monto:50},
+  maria: {nombre:"María López", monto:80},
+  carlos: {nombre:"Carlos Díaz", monto:60},
+  ana: {nombre:"Ana Torres", monto:40},
+  luis: {nombre:"Luis Ramos", monto:70},
+  sofia: {nombre:"Sofía Vega", monto:90},
+  pedro: {nombre:"Pedro Castillo", monto:55},
+  lucia: {nombre:"Lucía Flores", monto:65},
+  diego: {nombre:"Diego Torres", monto:75},
+  elena: {nombre:"Elena Ruiz", monto:85}
+};
+
+function getId() {
+  return new URLSearchParams(window.location.search).get("id");
+}
+
+function cargar() {
+
+  let id = getId();
+  let p = pacientes[id];
+
+  if (!p) {
+    document.getElementById("contenido").innerHTML = "No encontrado";
+    return;
+  }
+
+  document.getElementById("contenido").innerHTML = `
+    <div class="item"><b>Paciente:</b> ${p.nombre}</div>
+    <div class="item"><b>Monto pagado:</b> S/ ${p.monto}</div>
+    <div class="item"><b>Estado:</b> Pagado ✔</div>
+  `;
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>

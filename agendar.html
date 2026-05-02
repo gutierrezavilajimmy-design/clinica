@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agendar Cita</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+  <h2>📅 Agendar Cita</h2>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="citas.html">Ver Citas</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <h3>Registrar Paciente</h3>
+
+    <input id="nombre" placeholder="Nombre del paciente"><br><br>
+
+    <select id="especialidad">
+      <option>Medicina General</option>
+      <option>Odontología</option>
+      <option>Pediatría</option>
+      <option>Obstetricia</option>
+    </select><br><br>
+
+    <input type="date" id="fecha"><br><br>
+    <input type="time" id="hora"><br><br>
+
+    <button class="btn" onclick="guardarCita()">Guardar Cita</button>
+
+  </div>
+
+</div>
+
+<script>
+
+function guardarCita() {
+
+  let citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+  citas.push({
+    nombre: document.getElementById("nombre").value,
+    especialidad: document.getElementById("especialidad").value,
+    fecha: document.getElementById("fecha").value,
+    hora: document.getElementById("hora").value
+  });
+
+  localStorage.setItem("citas", JSON.stringify(citas));
+
+  alert("Cita guardada ✔");
+}
+
+</script>
+
+</body>
+</html>
